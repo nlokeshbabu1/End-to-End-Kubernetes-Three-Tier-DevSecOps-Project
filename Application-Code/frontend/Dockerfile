@@ -1,6 +1,9 @@
-FROM node:14
-WORKDIR /usr/src/app
+FROM node:18-alpine
+WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
-CMD [ "npm", "start" ]
+RUN chown -R node:node /app
+USER 1000
+EXPOSE 3000
+CMD ["npm", "start"]
